@@ -1,0 +1,6 @@
+model,features,accuracy,macro_f1
+majority,none,0.5442,0.3524
+logistic_regression,angles,0.8047,0.8043
+logistic_regression,angles_coords,0.9851,0.985
+nearest_centroid,angles,0.7763,0.7752
+nearest_centroid,angles_coords,0.9778,0.9777

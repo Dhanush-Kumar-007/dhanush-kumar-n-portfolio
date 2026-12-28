@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Why do three successes in six attempts show up as 60%? · Dhanush Kumar N</title>
+<meta name="description" content="Why do three successes in six attempts show up as 60%?">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a href="index.html"><b>Dhanush Kumar N</b></a><nav aria-label="Main"><a  href="index.html#projects">Projects</a><a class="opt" href="index.html#notes">Notes</a><a class="opt" href="index.html#experience">Experience</a><a class="opt" href="index.html#about">About</a><a  href="index.html#contact">Contact</a></nav></header><main class="band case" id="content"><div><a class="t" href="index.html#notes">← Engineering notes</a><span class="tag">DeployWatch · Backend tests</span><h1>Why do three successes in six attempts show up as 60%?</h1>
+<p>The analytics API has a simple counting decision to make. Should a running deployment count toward the success rate? In the 30-day project test, six releases include three successes, one failure, one rollback and one unfinished release.</p>
+<div class="panel"><h3>Explore the analytics test</h3><p class="note">Interactive reconstruction using the repository’s test data. These figures describe a test project.</p>
+<div class="stats"><div><strong>6</strong>Attempts</div><div><strong>3</strong>Successful</div><div><strong>45 min</strong>Mean resolution</div></div>
+<label for="basis">Which releases count?</label><select id="basis"><option value="5">Finished releases (API)</option><option value="6">All attempts (comparison)</option></select><output for="basis">3 / 5 = 60%</output><div class="bar"><div style="width:60%"></div></div></div>
+<script>const basis=document.querySelector('#basis');basis.onchange=()=>{const value=300/Number(basis.value);document.querySelector('output').textContent='3 / '+basis.value+' = '+value+'%';document.querySelector('.bar div').style.width=value+'%'}</script>
+<h2>What the endpoint returns</h2><p><code>GET /api/v1/analytics/overview?projectId=…&amp;days=30</code></p><p>The service counts successful, failed and rolled-back releases in the denominator. An unfinished release has no outcome yet. If no releases have finished, the service returns null. That lets a dashboard distinguish an empty period from a period in which every release failed.</p>
+<h2>What about open incidents?</h2><p>The same test creates three incidents. Two are resolved after 30 and 60 minutes. Their average is 45 minutes. The third stays open and appears in the open count. Treating that incident as a zero-minute resolution would bring the mean down to 30 minutes.</p>
+<div class="panel"><h3>Reproduce the checks</h3><p>From the server directory, install the locked dependencies with <code>npm ci</code> and run <code>npm test -- --runInBand</code>. The tests use isolated MongoDB instances.</p><a href="https://github.com/Dhanush-Kumar-007/DeployWatch/blob/700fe5a2449eec60055e722f18ae41692d3d58a8/server/tests/analytics.test.ts">Analytics test data ↗</a><a href="https://github.com/Dhanush-Kumar-007/DeployWatch/blob/700fe5a2449eec60055e722f18ae41692d3d58a8/server/src/modules/analytics/analytics.service.ts">Aggregation logic ↗</a></div><a href="deploywatch.html">Open the project case study →</a></div></main></body></html>
