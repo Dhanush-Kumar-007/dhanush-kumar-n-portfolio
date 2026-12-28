@@ -1,121 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Dhanush Kumar N portfolio</title>
-<meta name="claude:search" content="A one-page 3D portfolio website for Dhanush Kumar N, a software and AI engineer. A 3D brain, half sculpted and half neural network, floats over a processor; visitors can drag it or pick a skill to light up a region. Below are three projects with 3D models, including a squat form checker with a slider, plus experience, education, certificates and contact details. Deep teal, white and aqua. Also: software, backend, full-stack and ML engineer resume site, student portfolio.">
+<meta charset="utf-8"><title>Software engineering & applied AI · Dhanush Kumar N</title>
+<meta name="description" content="Dhanush Kumar N builds backend systems, computer vision applications and ML pipelines. Explore source code, interactive examples and engineering notes.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--deep:#06363d;--aqua:#4fe3c8;--mist:light-dark(#e4f1ee,#0b2b30);--ink:light-dark(#08262b,#e6f5f2);--paper:light-dark(#fff,#051d21);--acc:light-dark(#00756a,#4fe3c8);--side:max(5vw,16px,calc((100vw - 1240px)/2))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:60px}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0;text-wrap:pretty}h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.025em}
-h1{font-size:clamp(36px,5.2vw,56px)}h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:21px;line-height:1.25}
-a{color:inherit}:focus-visible{outline:3px solid #1fb8a0;outline-offset:3px}
-.band{padding:clamp(56px,8vw,104px) var(--side)}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:0;border-radius:8px;font:700 16px Onest,system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.main{background:var(--aqua);color:#042a30}.alt{color:#fff;box-shadow:inset 0 0 0 2px #fff}
-.note{font-size:14px}.t{font-weight:500;color:var(--acc)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a href="#top"><b>Dhanush Kumar N</b></a><nav aria-label="Main"><a  href="#projects">Projects</a><a class="opt" href="#notes">Notes</a><a class="opt" href="#experience">Experience</a><a class="opt" href="#about">About</a><a  href="#contact">Contact</a></nav></header>
+<main id="top"><section id="stage"><div id="view"></div><div>
+<div class="intro" id="content"><p class="tag">CSE · AI &amp; ML · Class of 2028</p>
+<h1>Dhanush Kumar N</h1><p class="role">Software engineering &amp; applied AI</p>
+<p>I build backend systems and machine learning applications, from tracking software releases to predicting freight rates.</p>
+<p>Former ML engineering intern at PhobosQ. Open to software and ML internships.</p>
+<div><a class="btn main" href="#projects">View projects</a><a class="btn alt" href="resume.pdf">Open résumé</a></div>
+<div class="links"><a href="https://github.com/Dhanush-Kumar-007">GitHub ↗</a><a href="https://www.linkedin.com/in/dhanush-kumar-entrepreneur/">LinkedIn ↗</a></div></div>
+<details id="skills"><summary>Explore my skills with the 3D brain</summary><p id="hint">Choose a skill to light up a region. Drag the brain to turn it.</p><div id="layers"></div><a id="proof" href="#projects">Explore projects →</a></details></div></section>
+<section class="band" id="projects"><h2>Selected projects</h2>
+<div class="filters" role="group" aria-label="Filter projects" hidden><button aria-pressed="true">All</button><button aria-pressed="false">Backend</button><button aria-pressed="false">ML</button><button aria-pressed="false">Generative AI</button><button aria-pressed="false">Deep learning</button><button aria-pressed="false">Computer vision</button></div>
+<div class="grid"><article data-category="Backend" id="deploywatch"><div class="signal">5 deployment states<svg aria-hidden="true" viewBox="0 0 118 54"><path d="M5 26H35L65 7H112 M35 26L65 46H112 M5 26H112" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><span class="tag">Backend</span><h3>DeployWatch</h3><p>Track a release from its first deployment through an incident or rollback.</p><span class="note">TypeScript · Express · MongoDB</span><div class="links"><a href="deploywatch.html">Case study →</a><a href="https://github.com/Dhanush-Kumar-007/DeployWatch">GitHub ↗</a></div></article>
+<article data-category="ML" id="freight"><div class="signal">12,000 saved predictions<svg aria-hidden="true" viewBox="0 0 118 54"><path d="M4,25.5 7.7,25.5 11.4,24.0 15.100000000000001,24.0 18.8,24.0 22.5,25.4 26.200000000000003,29.6 29.900000000000002,25.0 33.6,25.0 37.300000000000004,23.3 41,23.3 44.7,23.3 48.400000000000006,25.1 52.1,28.4 55.800000000000004,22.4 59.5,19.6 63.2,15.7 66.9,15.1 70.60000000000001,13.9 74.3,15.0 78,18.6 81.7,12.1 85.4,11.3 89.10000000000001,8.5 92.80000000000001,8.0 96.5,7.2 100.2,10.5 103.9,15.2 107.60000000000001,47.8 111.30000000000001,47.8 115,47.4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><span class="tag">ML</span><h3>Freight rate prediction</h3><p>Estimate trucking rates from the route, equipment, shipment details and calendar.</p><span class="note">CatBoost · Python · Pandas</span><div class="links"><a href="freight.html">Case study →</a><a href="https://github.com/Dhanush-Kumar-007/spotter-freight-rate-prediction">GitHub ↗</a></div></article>
+<article data-category="Backend" id="placement"><div class="signal">1 application per student and job<svg aria-hidden="true" viewBox="0 0 118 54"><path d="M8 8H55V46H8Z M17 18H44 M17 26H40 M70 25L83 38L108 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><span class="tag">Backend</span><h3>Campus placement portal</h3><p>Match students to eligible jobs and keep duplicate submissions out of the application queue.</p><span class="note">React · Express · MongoDB</span><div class="links"><a href="placement.html">Case study →</a><a href="https://github.com/Dhanush-Kumar-007/CDC-Project">GitHub ↗</a></div></article>
+<article data-category="Generative AI" id="policy"><div class="signal">4 passages requested by default<svg aria-hidden="true" viewBox="0 0 118 54"><path d="M6 6H43 M6 19H43 M6 32H43 M6 45H43 M51 6L76 26L51 45 M76 26H112" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><span class="tag">Generative AI</span><h3>HR policy assistant</h3><p>Search HR documents for relevant passages before asking Gemini to answer a policy question.</p><span class="note">Python · Pinecone · Gemini</span><div class="links"><a href="policy.html">Case study →</a><a href="https://github.com/Dhanush-Kumar-007/RAG_HR_ASSISTANT">GitHub ↗</a></div></article>
+<article data-category="Deep learning" id="drone"><div class="signal">3 steering classes<svg aria-hidden="true" viewBox="0 0 118 54"><path d="M5 26H46L72 5H112 M46 26L72 47H112 M46 26H112 M104 19L112 26L104 33" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><span class="tag">Deep learning</span><h3>Drone navigation study</h3><p>Explore three steering classes on generated scenes and inspect the model’s forward pass.</p><span class="note">TensorFlow · ResNet-18 · Python</span><div class="links"><a href="drone.html">Case study →</a><a href="https://github.com/Dhanush-Kumar-007/Autonomous-Drone-Navigation">GitHub ↗</a></div></article>
+<article data-category="Backend" id="routing"><div class="signal">5 risk categories<svg aria-hidden="true" viewBox="0 0 118 54"><path d="M5 43Q25 -20 54 28T111 6 M5 43L111 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><span class="tag">Backend</span><h3>Weather-aware routing</h3><p>Compare truck routes by matching forecast conditions to estimated arrival times along each route.</p><span class="note">Django · React · Open-Meteo</span><div class="links"><a href="routing.html">Case study →</a><a href="https://github.com/Dhanush-Kumar-007/Weather-Aware-Truck-Routing-Load-Risk-Intelligence">GitHub ↗</a></div></article>
 
-<style>
-header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 var(--side);height:60px}
-header a{text-decoration:none;font-weight:500;padding:11px 0;white-space:nowrap}header b{font-weight:800}
-nav{display:flex;gap:clamp(14px,3vw,30px)}nav a:hover{text-decoration:underline;text-underline-offset:5px}
-@media(max-width:620px){header{font-size:15px}nav a.opt{display:none}}
-</style>
-<header><a href="#top"><b>Dhanush Kumar N</b></a><nav aria-label="Main"><a href="#skills" class="opt">Skills</a><a href="#about" class="opt">About</a><a href="#projects">Projects</a><a href="#experience" class="opt">Experience</a><a href="#contact">Contact</a></nav></header>
-
-<style>
-#stage{background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3vw;padding:0 var(--side)}
-#view{position:sticky;top:60px;height:calc(100svh - 60px);max-height:860px;order:2;overflow:hidden}
-#view canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#view canvas:active{cursor:grabbing}
-.intro{min-height:min(calc(100svh - 60px),860px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px;padding-block:32px}
-.intro p{font-size:18px;max-width:44ch}.intro .role{font-size:clamp(20px,2.4vw,26px);font-weight:500;line-height:1.25;color:var(--aqua)}.intro div{display:flex;flex-wrap:wrap;gap:12px}
-#skills{padding-block:48px 72px;display:grid;gap:18px}
-#layers{display:grid;gap:6px;margin-inline:-14px}
-#layers button{all:unset;box-sizing:border-box;cursor:pointer;padding:14px;border-radius:8px;display:grid;gap:2px;font-size:16px}
-#layers button:hover{background:#ffffff1c}#layers button[aria-pressed=true]{background:var(--aqua);color:#042a30}
-#layers button:focus-visible{outline:3px solid #fff}#layers b{font-size:20px}#layers i{font-style:normal;font-weight:700}
-@media(max-width:640px){#stage{grid-template-columns:minmax(0,1fr)}#view{order:0;height:42svh;z-index:2;background:var(--deep);margin-inline:-16px}
-.intro{min-height:0;padding-block:16px 40px}#skills{padding-block:16px 56px;scroll-margin-top:42svh}#layers{margin-inline:-8px}#layers button{padding:12px 8px}}
-</style>
-<main id="top">
-<section id="stage">
-  <div id="view"></div>
-  <div>
-    <div class="intro">
-      <h1>I build intelligence that sees, reasons and acts</h1>
-      <p class="role">Software and AI engineer</p>
-      <p>I work on computer vision, language models and autonomous systems, and take models from data preparation through to deployment.</p>
-      <div><a class="btn main" href="#projects">View projects</a><a class="btn alt" href="https://dhanush-kumar-007.github.io/Personal_Portfolio/assets/resume/Dhanush_Kumar_N_Final_Resume.pdf">Open résumé</a></div>
-      <p>Open to software, backend, full-stack and ML roles.</p>
-    </div>
-    <div id="skills">
-      <h2>Skills</h2>
-      <p>Pick a skill to light up part of the brain. Drag the brain to turn it.</p>
-      <div id="layers"></div>
-    </div>
-  </div>
-</section>
-
-<style>
-#about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,6vw,88px);align-items:center}
-#about img{width:100%;max-height:560px;object-fit:cover;object-position:50% 60%;border-radius:12px;display:block;background:#fff}
-#about>div{display:grid;gap:18px}@media(max-width:640px){#about{grid-template-columns:minmax(0,1fr)}#about img{max-height:380px}}
-</style>
-<section id="about" class="band">
-  <img src="photo.webp" alt="Dhanush Kumar N in a navy suit and light blue shirt" width="1103" height="1426">
-  <div>
-    <h2>About me</h2>
-    <p>I'm studying Computer Science and Engineering (AI &amp; ML) at KPR Institute of Engineering and Technology, and spent 2025 as a machine learning engineer intern at PhobosQ. My work covers preprocessing, model evaluation and REST API deployment.</p>
-    <p>I want to build AI that people can trust and monitor in production, not only in a notebook. Right now I'm learning Docker, CI/CD and cloud deployment.</p>
-  </div>
-</section>
-
-<style>
-#projects{background:var(--mist)}
-.job{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:center;margin-top:clamp(32px,4vw,52px)}
-.job:nth-of-type(even)>:first-child{order:2}
-.job canvas{width:100%;aspect-ratio:3/2;border-radius:12px;display:block;background:var(--deep);touch-action:pan-y}
-.job .x{display:grid;gap:12px}.job h3{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.job ul{margin:0;padding-left:1.1em}
-.try{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:center;margin-top:8px;font-weight:500}.try output{grid-column:1/-1;font-size:20px;font-weight:700}.try input{width:100%;height:44px;accent-color:var(--acc)}
-@media(max-width:640px){.job{grid-template-columns:minmax(0,1fr)}.job:nth-of-type(even)>:first-child{order:0}}
-</style>
-<section id="projects" class="band">
-  <h2>Projects</h2>
-  <article class="job"><div><canvas data-m="0" role="img" aria-label="3D figure doing a squat with the knee joints marked"></canvas>
+  <article class="job" data-category="Computer vision" id="spotter"><div><canvas data-m="0" role="img" aria-label="3D figure doing a squat with the knee joints marked"></canvas>
     <div class="try"><label for="depth">Squat depth</label><input id="depth" type="range" min="0" max="100" value="82"><output id="read" for="depth">&nbsp;</output><span class="note" style="grid-column:1/-1">An illustration of the idea, not the original app.</span></div></div>
-    <div class="x"><h3>AI Spotter</h3><p>A real-time gym form checker. It estimates body pose from video, measures joint angles and tells you when a rep is wrong.</p><ul><li>Joint angles computed from pose estimation</li><li>Visual and text cues on each rep</li><li>Tuned for low latency on live webcam video</li></ul><p class="t">Python, OpenCV, pose estimation</p></div></article>
-  <article class="job"><canvas data-m="1" role="img" aria-label="3D quadcopter following a trail between trees"></canvas>
-    <div class="x"><h3>Autonomous drone navigation</h3><p>Steering a small drone without GPS. A ResNet-18 model reads the camera image and chooses a direction: left, straight or right.</p><ul><li>ResNet-18 image classifier in TensorFlow</li><li>ROS packages connect the model to the flight controller</li><li>Animated demo shows live steering decisions</li></ul><p class="t">Python, TensorFlow, C++, ROS</p><p class="note">Builds on open-source work by Sharad Chitlangia, Souradeep Chakraborty and Kartik Bhatia.</p><p><a href="https://github.com/Dhanush-Kumar-007/Autonomous-Drone-Navigation">View the code</a></p></div></article>
-  <article class="job"><canvas data-m="2" role="img" aria-label="3D letter X above stacked papers"></canvas>
-    <div class="x"><h3>ResearchX</h3><p>An AI agent built for research.</p></div></article>
-  <a class="btn" style="background:var(--ink);color:var(--paper);margin-top:clamp(40px,5vw,64px)" href="https://github.com/Dhanush-Kumar-007">See more on GitHub</a>
-</section>
-
-<style>
-#experience{display:grid;gap:clamp(40px,5vw,64px)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px 5vw}
-.row ol,.row ul.p{list-style:none;margin:0;padding:0;display:grid;gap:28px}
-.row li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px}.row time,.row .y{font-weight:700;color:var(--acc)}
-.row li p{margin-top:6px;max-width:62ch}
-@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.row li{grid-template-columns:minmax(0,1fr)}}
-#contact{background:var(--deep);color:#fff;display:grid;gap:22px;justify-items:start}
-#contact .mail{font-size:clamp(21px,4.6vw,46px);font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere;text-underline-offset:.15em;text-decoration-thickness:3px}
-#contact div{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}#contact div a{padding:11px 0;font-weight:500}
-footer{background:#042a30;color:#fff;padding:24px var(--side);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-</style>
+<div><span class="tag">Computer vision</span><h3>AI Spotter</h3><p>The desktop prototype tracks squat and push-up repetitions with MediaPipe and OpenCV. Two local benchmarks cover 909 measured frames across two clips.</p><p>Move the slider to see how knee angle changes during a squat.</p></div><div class="links"><a href="spotter.html">View benchmarks →</a></div></article>
+</div></section>
+<section class="band" id="notes"><h2>Engineering notes</h2><a class="entry" href="spotter.html#decision">What does the median hide?<span>AI Spotter ↗</span></a><a class="entry" href="deploywatch.html#decision">When can a release roll back?<span>DeployWatch ↗</span></a><a class="entry" href="freight.html#decision">Why split freight data by time?<span>Freight rate prediction ↗</span></a><a class="entry" href="placement.html#decision">What if two requests arrive together?<span>Campus placement portal ↗</span></a><a class="entry" href="policy.html#decision">How does a question become context?<span>HR policy assistant ↗</span></a></section>
 <section id="experience" class="band">
   <div class="row"><h2>Experience</h2><ol>
-    <li><time>Jan to Dec 2025</time><div><h3>Machine learning engineer intern, PhobosQ</h3><p>Built and evaluated models end to end for production-track applications, then integrated them into apps and deployment pipelines with cross-functional teams. Also explored AI agent architectures and production ML system design.</p></div></li>
+    <li><time>Jan to Dec 2025</time><div><h3>Machine learning engineer intern, PhobosQ</h3><p>Prepared datasets, engineered features and evaluated models for applications in development.</p><p>Integrated models into applications and deployment pipelines with cross-functional teams. Explored AI agent architectures and ML system design.</p></div></li>
     <li><time>2024 to 2027</time><div><h3>Best Cadet, National Cadet Corps</h3><p>Recognised for leadership and discipline. Holds the NCC B and C certificates.</p></div></li></ol></div>
   <div class="row"><h2>Education</h2><ol>
     <li><time>2024 to 2028</time><div><h3>B.E. Computer Science and Engineering (AI &amp; ML)</h3><p>KPR Institute of Engineering and Technology. <b>CGPA 8.4 out of 10.</b></p><p>Coursework: data structures and algorithms, OOP, DBMS, machine learning, deep learning fundamentals.</p></div></li></ol></div>
@@ -124,140 +41,19 @@ footer{background:#042a30;color:#fff;padding:24px var(--side);font-size:14px;dis
     <li><span class="y">2025</span><div><h3>Oracle SQL Fundamentals</h3><p>Oracle</p></div></li>
     <li><span class="y">Ongoing</span><div><h3>AI and ML courses</h3><p>NPTEL</p></div></li></ul></div>
 </section>
-
+<section id="about" class="band">
+  <img loading="lazy" src="photo.webp" alt="Dhanush Kumar N in a navy suit and light blue shirt" width="1103" height="1426">
+  <div>
+    <h2>About me</h2>
+<p>I'm studying computer science at KPR Institute of Engineering and Technology. I’m interested in what happens after a model leaves a notebook, especially how to handle incomplete inputs and monitor its behavior.</p><p>I’m currently learning Docker, CI/CD and cloud deployment.</p><a href="#skills" onclick="document.querySelector('#skills').open=true">Explore my skills ↑</a>
+  </div>
+</section>
 <section id="contact" class="band">
   <h2>Get in touch</h2>
   <p>Open to software engineering, backend, full-stack and machine learning roles, including internships.</p>
   <a class="mail" href="mailto:dhanush.kumar.n.07@gmail.com">dhanush.kumar.n.07@gmail.com</a>
-  <div><button class="btn main" id="copy" type="button">Copy email</button><a href="https://github.com/Dhanush-Kumar-007">GitHub</a><a href="https://www.linkedin.com/in/dhanush-kumar-entrepreneur/">LinkedIn</a><a href="https://dhanush-kumar-007.github.io/Personal_Portfolio/assets/resume/Dhanush_Kumar_N_Final_Resume.pdf">Résumé</a></div>
+  <div><button class="btn main" id="copy" type="button">Copy email</button><a href="https://github.com/Dhanush-Kumar-007">GitHub</a><a href="https://www.linkedin.com/in/dhanush-kumar-entrepreneur/">LinkedIn</a><a href="resume.pdf">Résumé</a></div>
 </section>
 </main>
 <footer><span>Tamil Nadu, India</span><a href="#top">Back to top</a></footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-{
-// ---------- Skills: [name, skills, still learning] ----------
-const LAYERS=[
- ['Machine learning','Scikit-learn, Pandas, NumPy, classification, regression, feature engineering, model evaluation',''],
- ['Computer vision','OpenCV, pose estimation, CNN fundamentals, TensorFlow basics','PyTorch'],
- ['Language models','RAG with LlamaIndex, LangGraph agents, prompt engineering, summarisation',''],
- ['Languages','Python, Java, C, C++, data structures and algorithms',''],
- ['Data and tools','SQL, MySQL, MongoDB, Git, GitHub',''],
- ['Deployment and cloud','REST API design, FastAPI basics, AWS','Docker, CI/CD']];
-
-const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-$('#layers').innerHTML=LAYERS.map((l,i)=>`<button type="button" id="layer-${i}" aria-pressed="false"><b>${l[0]}</b><span>${l[1]}</span>${l[2]&&`<span><i>Learning now:</i> ${l[2]}</span>`}</button>`).join('');
-let picked=-1,paint=()=>{};
-const btns=[...document.querySelectorAll('#layers button')];
-btns.forEach((b,i)=>b.onclick=()=>{picked=picked===i?-1:i;btns.forEach((x,j)=>x.setAttribute('aria-pressed',j===picked));paint()});
-$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('.mail').textContent);b.textContent='Copied'}catch{b.textContent='Select the address to copy'}setTimeout(()=>b.textContent='Copy email',2000)};
-
-// squat pose from slider: shin, thigh and torso angles in radians
-const depth=$('#depth'),pose=()=>{const s=depth.value/100;return{a:.05+.55*s,b:.05+1.45*s,c:.06+.6*s}};
-const read=()=>{const p=pose(),k=Math.round(180-(p.a+p.b)*180/Math.PI);$('#read').textContent=`Knee angle ${k}°: ${k<=95?'good depth':k<=140?'go lower':'standing'}`};
-depth.addEventListener('input',read);read();
-
-const C={blue:0x0f6b6b,deep:0x04262b,sky:0x3aa79d,pink:0xb4ebe0,white:0xffffff,red:0x2fe0c0};
-function start(){
- const T=THREE,mat=c=>new T.MeshLambertMaterial({color:c});
- const mesh=(g,c,x=0,y=0,z=0)=>{const m=new T.Mesh(g,mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;return m};
- const slab=(w,h,d,r=.12)=>{const s=new T.Shape(),a=w/2,b=d/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);
-  const e=.03,g=new T.ExtrudeGeometry(s,{depth:h-2*e,bevelSize:e,bevelThickness:e,bevelSegments:2,curveSegments:6});g.rotateX(-Math.PI/2);g.translate(0,e,0);return g};
- const world=()=>{const s=new T.Scene();s.add(new T.HemisphereLight(0xffffff,0x6fb5b0,.68));const l=new T.DirectionalLight(0xffffff,.52);l.position.set(-3,9,5);l.castShadow=true;l.shadow.mapSize.set(1024,1024);Object.assign(l.shadow.camera,{left:-6,right:6,top:7,bottom:-7});l.shadow.normalBias=.03;s.add(l);return s};
- const ball=new T.SphereGeometry(1,28,20);
- const cam=()=>{const c=new T.OrthographicCamera(-5,5,5,-5,.1,60);c.position.set(11,9.2,11);c.lookAt(0,0,0);return c};
- // rod between two points, reusable
- const up=new T.Vector3(0,1,0),D=new T.Vector3();
- const rod=(r,c)=>{const m=mesh(new T.CylinderGeometry(r,r,1,20),c);m.set=(a,b)=>{D.subVectors(b,a);m.scale.y=D.length();m.position.addVectors(a,b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(up,D.normalize())};return m};
-
- // ---------- Hero: brain (half sculpted, half neural network) over a processor ----------
- const view=$('#view'),R=new T.WebGLRenderer({antialias:true,alpha:true});
- R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
- const cv=R.domElement;cv.setAttribute('role','img');cv.setAttribute('aria-label','3D brain, one half sculpted and one half a glowing neural network, floating above a computer chip');
- view.append(cv);
- const S=world(),K=cam(),all=new T.Group(),brain=new T.Group();S.add(all);all.add(brain);K.position.set(4,6,13);K.lookAt(0,0,0);
- const {sin,exp,hypot}=Math,SC=1.95;
- const fold=(x,y,z)=>{const n=sin(5.2*x+2.2*sin(2.7*y+1.3)+1.2*sin(3.1*z))+sin(5.9*y+2.1*sin(2.9*z+.4)+x)+sin(5.4*z+2.3*sin(3.3*x+2)+1.1*sin(2.6*y));return exp(-((n/.3)**2))};
- // unit direction -> point on one hemisphere (q = -1 or 1 side), and groove depth
- const shape=(d,q,cutIn)=>{let x=d.x>0?d.x*.92:-.3*Math.abs(d.x)**.4,y=d.y<0?d.y*.66:d.y,z=d.z*1.36;x*=1-.1*d.z;y+=.06*d.z*d.z*(d.y>0?-1:0);
-  const b=exp(-((d.x-.75)**2+(d.y+.5)**2+(d.z-.35)**2)*5);x+=.08*b;y-=.2*b;const g=cutIn?fold(d.x*1.1+q*2,d.y*1.1,d.z*1.5):0,k=1-.085*g;
-  return[[q*(.33+x*k)*SC,y*k*SC,z*k*SC],g]};
- const spots=[[.5,.75,.75],[.35,.35,-1.2],[.85,-.3,.4],[.5,.1,1.3],[.4,.95,-.35],[.95,.35,-.4]];
- const region=(x,y,z)=>{let m=9,b=0;x=Math.abs(x)/SC;y/=SC;z/=SC;spots.forEach((s,i)=>{const e=hypot(x-s[0],y-s[1],z-s[2]);if(e<m){m=e;b=i}});return b};
- // sculpted half
- const G=new T.SphereGeometry(1,220,160),A=G.attributes.position,cols=new Float32Array(A.count*3),info=[],w=new T.Vector3();
- for(let i=0;i<A.count;i++){w.fromBufferAttribute(A,i);w.x*=-1;const[o,g]=shape(w,-1,1);A.setXYZ(i,...o);info.push([region(...o),g])}
- G.setAttribute('color',new T.BufferAttribute(cols,3));G.computeVertexNormals();
- const half=new T.Mesh(G,new T.MeshLambertMaterial({vertexColors:true}));half.castShadow=half.receiveShadow=true;brain.add(half);
- // neural half: dark core so only the near side shows, then nodes and links
- const G2=new T.SphereGeometry(1,64,48),A2=G2.attributes.position;for(let i=0;i<A2.count;i++){w.fromBufferAttribute(A2,i);const[o]=shape(w,1,0);A2.setXYZ(i,(o[0]-.65)*.96+.65,o[1]*.96,o[2]*.96)}
- G2.computeVertexNormals();const core=new T.Mesh(G2,mat(0x0b4a50));core.castShadow=true;brain.add(core);
- const M=520,pt=[...Array(M)].map((_,i)=>{const y=1-2*(i+.5)/M,k=Math.sqrt(1-y*y),a=i*2.39996;return w.set(k*Math.cos(a),y,k*sin(a)),new T.Vector3(...shape(w,1,0)[0])});
- const reg=pt.map(v=>region(v.x,v.y,v.z)),inst=new T.InstancedMesh(new T.SphereGeometry(1,14,10),new T.MeshBasicMaterial(),M),near=pt.map((v,i)=>pt.map((u,j)=>[u.distanceToSquared(v),j]).sort((a,b)=>a[0]-b[0]).slice(1,5).map(e=>e[1]));
- brain.add(inst);
- const seg=[];near.forEach((L,i)=>L.forEach(j=>{if(i<j||!near[j].includes(i))seg.push(pt[i],pt[j])}));
- brain.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(seg),new T.LineBasicMaterial({color:0x4fe3c8,transparent:true,opacity:.6})));
- const mx=new T.Matrix4(),col=new T.Color(),cA=new T.Color(0xf4fbfa),cG=new T.Color(0x5f9a99),cOn=new T.Color(0x35dcc0),cN=new T.Color(0xbff5ea),cHot=new T.Color(0xffffff);
- paint=()=>{info.forEach(([a,g],i)=>{col.copy(a===picked?cOn:cA).lerp(cG,g*.75);cols.set([col.r,col.g,col.b],i*3)});G.attributes.color.needsUpdate=true;
-  pt.forEach((v,i)=>{const on=reg[i]===picked,z=on?.105:i%7?.045:.075;mx.makeScale(z,z,z).setPosition(v);inst.setMatrixAt(i,mx);inst.setColorAt(i,on?cHot:cN)});inst.instanceMatrix.needsUpdate=inst.instanceColor.needsUpdate=true};
- paint();
- // processor
- const chip=new T.Group();all.add(chip);chip.position.y=-3.15;
- chip.add(mesh(slab(5.6,.22,5.6,.25),0x0f6b6b),mesh(slab(3.5,.3,3.5,.18),C.deep,0,.2,0),mesh(slab(2.5,.08,2.5,.12),C.sky,0,.5,0));
- for(let k=0;k<9;k++)for(const q of[-1,1]){const o=-1.4+k*.35;chip.add(mesh(new T.BoxGeometry(.7,.05,.1),C.pink,q*2.1,.25,o),mesh(new T.BoxGeometry(.1,.05,.7),C.pink,o,.25,q*2.1))}
- const beams=[...Array(9)].map((_,i)=>{const x=(i%3-1)*.8,z=(Math.floor(i/3)-1)*.8,l=new T.Mesh(new T.CylinderGeometry(.018,.018,1.9,8),new T.MeshBasicMaterial({color:0x4fe3c8})),d=new T.Mesh(new T.SphereGeometry(.07,14,10),new T.MeshBasicMaterial({color:0xffffff}));l.position.set(x,-1.65,z);all.add(l,d);d.userData={x,z,o:i*.37%1};return d});
- const any=a=>a[Math.random()*a.length|0],sig=[...Array(26)].map(()=>{const m=new T.Mesh(new T.SphereGeometry(.075,14,10),new T.MeshBasicMaterial({color:0xffffff})),a=Math.random()*M|0;brain.add(m);return{m,a,b:any(near[a]),t:Math.random()}});
- let yaw=0,drag=null,seen=true,W=0,H=0,last=0;
- cv.onpointerdown=e=>{drag={x:e.clientX,y:yaw};cv.setPointerCapture(e.pointerId)};
- cv.onpointermove=e=>{if(drag)yaw=drag.y+(e.clientX-drag.x)*.01};
- cv.onpointerup=cv.onpointercancel=()=>drag=null;
- const size=()=>{W=view.clientWidth;H=view.clientHeight;R.setSize(W,H,false)};
- const ro=new ResizeObserver(size);ro.observe(view);size();
- const io=new IntersectionObserver(e=>{const was=seen;seen=e[0].isIntersecting;if(seen&&!was)requestAnimationFrame(tick)});io.observe(view);
- function tick(ms){
-  if(!seen)return;requestAnimationFrame(tick);
-  const t=still?0:ms/1000,dt=still?0:Math.min(.05,t-last);last=t;
-  all.rotation.y=yaw+.25+sin(t*.3)*.4;brain.position.y=.55+(still?0:sin(t*1.1)*.07);
-  sig.forEach(s=>{s.t+=dt*2.2;if(s.t>=1){s.t=0;const o=s.a;s.a=s.b;s.b=any(near[s.a].filter(j=>j!==o))}s.m.position.lerpVectors(pt[s.a],pt[s.b],s.t)});
-  beams.forEach(d=>d.position.set(d.userData.x,-2.5+((t*.45+d.userData.o)%1)*1.9,d.userData.z));
-  const u=Math.min(H/8.1,W/7.3);K.right=W/2/u;K.left=-K.right;K.top=H/2/u-.45;K.bottom=-H/2/u-.45;K.updateProjectionMatrix();R.render(S,K);
- }
- requestAnimationFrame(tick);
-
- // ---------- Project models (one shared renderer, drawn on demand) ----------
- const P=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});P.shadowMap.enabled=true;P.shadowMap.type=T.PCFSoftShadowMap;
- const V=(x,y,z)=>new T.Vector3(x,y,z);
- const gym=g=>{g.add(mesh(slab(4.6,.25,2.8,.3),C.pink,0,-2,0));
-  const legs=[-1,1].map(q=>({q,shin:rod(.17,C.deep),thigh:rod(.2,C.deep),arm:rod(.12,C.white),knee:mesh(ball,C.red),hip:mesh(ball,C.red),foot:mesh(slab(.75,.16,.3,.1),C.white,.15,-1.75,q*.34),hand:mesh(ball,C.white)}));
-  const torso=rod(.36,C.white),chest=mesh(ball,C.white),hips=mesh(ball,C.deep),head=mesh(ball,C.pink);
-  legs.forEach(l=>{g.add(l.shin,l.thigh,l.arm,l.knee,l.hip,l.foot,l.hand);l.knee.scale.setScalar(.25);l.hip.scale.setScalar(.24);l.hand.scale.setScalar(.15)});chest.scale.setScalar(.38);hips.scale.setScalar(.38);head.scale.setScalar(.34);g.add(torso,chest,hips,head);
-  return()=>{const{a,b,c}=pose(),A=V(0,-1.6,0),k=V(Math.sin(a)*1.15,-1.6+Math.cos(a)*1.15,0),h=V(k.x-Math.sin(b)*1.15,k.y+Math.cos(b)*1.15,0),s=V(h.x+Math.sin(c)*1.15,h.y+Math.cos(c)*1.15,0),z=(p,q)=>V(p.x,p.y,q);
-   torso.set(h,s);chest.position.copy(s);hips.position.copy(h);head.position.set(s.x+Math.sin(c)*.72,s.y+Math.cos(c)*.72,0);
-   legs.forEach(l=>{const q=l.q*.34;l.shin.set(z(A,q),z(k,q));l.thigh.set(z(k,q),z(h,q*.7));l.knee.position.set(k.x,k.y,q);l.hip.position.set(h.x,h.y,l.q*.36);const e=z(s,l.q*.4),f=V(s.x+1.15,s.y-.12,l.q*.36);l.arm.set(e,f);l.hand.position.copy(f)})}};
- const drone=g=>{g.add(mesh(slab(5.6,.25,3.8,.3),C.sky,0,-1.9,0));
-  const path=new T.CatmullRomCurve3([[-2.8,.9],[-1.4,.9],[-.2,.1],[1.1,-.2],[1.9,.5],[2.8,.7]].map(([x,z])=>V(x,-1.63,z)));
-  path.getPoints(46).forEach(q=>g.add(mesh(new T.CylinderGeometry(.27,.27,.05,20),C.pink,q.x*.96,q.y,q.z)));
-  [[-2.2,-1.1,.9],[-1,-1.2,1.15],[.4,-1.35,.95],[1.9,-1.1,1.2],[.5,1.35,.75],[-.5,1.45,.6]].forEach(([x,z,h])=>g.add(mesh(new T.CylinderGeometry(.07,.07,.4,10),C.deep,x,-1.5,z),mesh(new T.ConeGeometry(.38,h,24),0x0a4f50,x,-1.35+h/2,z)));
-  const d=new T.Group();d.position.set(0,.45,.1);d.rotation.set(.05,-.35,-.1);d.scale.setScalar(1.25);g.add(d);
-  d.add(mesh(slab(1.15,.34,.7,.22),C.white,0,-.17,0),mesh(slab(.6,.1,.42,.12),C.red,-.05,.17,0),mesh(ball,C.deep,.6,-.12,0));d.children[2].scale.setScalar(.17);
-  for(const x of[-1,1])for(const z of[-1,1]){const a=rod(.055,C.white);a.set(V(x*.35,0,z*.2),V(x*.98,.08,z*.8));const ring=mesh(new T.TorusGeometry(.46,.04,10,40),C.deep,x*.98,.22,z*.8);ring.rotation.x=Math.PI/2;const bl=mesh(slab(.84,.03,.1,.04),C.red,x*.98,.2,z*.8);bl.rotation.y=x*z*.7;const l=rod(.03,C.deep);l.set(V(x*.35,-.1,z*.28),V(x*.42,-.52,z*.38));d.add(a,ring,bl,l,mesh(new T.CylinderGeometry(.09,.09,.24,16),C.deep,x*.98,.1,z*.8))}};
- const rx=g=>{g.add(mesh(slab(5,.25,3.4,.3),C.sky,0,-1.9,0));
-  for(let k=0;k<5;k++){const d=mesh(slab(2.9,.12,2.1,.1),k%2?C.pink:C.white,0,-1.65+k*.16,0);d.rotation.y=(k-2)*.09;g.add(d)}
-  const X=new T.Group();X.position.set(0,.65,0);g.add(X);[-1,1].forEach(q=>{const b=mesh(slab(.62,2.9,.5,.12),q>0?C.red:C.white,0,0,0);const h=new T.Group();b.position.y=-1.45;h.add(b);h.rotation.z=q*.72;h.position.z=q*.02;X.add(h)})};
- [[gym,5,.75,.4],[drone,5.3,.4,.25],[rx,5.2,.6,.05]].forEach(([make,tall,rest,low],i)=>{
-  const el=$(`canvas[data-m="${i}"]`),s=world(),k=cam(),g=new T.Group();s.background=new T.Color(C.blue);const update=make(g);s.add(g);let turn=0,to=0,run=false;
-  const draw=()=>{const d=Math.min(devicePixelRatio,2),w=Math.round(el.clientWidth*d),h=Math.round(el.clientHeight*d);if(!w)return;if(el.width!==w||el.height!==h){el.width=w;el.height=h}
-   if(update)update();P.setSize(w,h,false);g.rotation.y=rest+turn;k.top=tall/2-low;k.bottom=-tall/2-low;k.right=tall*w/h/2;k.left=-k.right;k.updateProjectionMatrix();P.render(s,k);el.getContext('2d').drawImage(P.domElement,0,0)};
-  const step=()=>{turn+=(to-turn)*(still?1:.12);draw();if(Math.abs(to-turn)>.002)requestAnimationFrame(step);else run=false};
-  const go=x=>{to=x;if(!run){run=true;requestAnimationFrame(step)}};
-  el.onpointermove=e=>{const b=el.getBoundingClientRect();go(((e.clientX-b.left)/b.width-.5)*1.4)};el.onpointerleave=()=>go(0);
-  if(update)depth.addEventListener('input',draw);
-  const po=new ResizeObserver(draw);po.observe(el);
- });
-}
-try{start()}catch(e){console.error(e);if(!$('#view canvas'))$('#view').innerHTML='<p style="padding:40px 16px">This browser can\'t show the 3D models. Everything else on the page still works.</p>'}
-}
-</script>
-</body>
-</html>
+<script defer src="portfolio.js"></script></body></html>

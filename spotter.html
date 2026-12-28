@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>AI Spotter · Dhanush Kumar N</title>
+<meta name="description" content="Pose tracking, exercise counters and timing measurements for two recorded clips.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a href="index.html"><b>Dhanush Kumar N</b></a><nav aria-label="Main"><a  href="index.html#projects">Projects</a><a class="opt" href="index.html#notes">Notes</a><a class="opt" href="index.html#experience">Experience</a><a class="opt" href="index.html#about">About</a><a  href="index.html#contact">Contact</a></nav></header><main id="content" class="band case"><div><a class="t" href="index.html#spotter">← All projects</a><span class="tag">Python · OpenCV · MediaPipe</span><h1>AI Spotter</h1>
+<p>The desktop prototype takes a video stream and a selected exercise. A quality check evaluates pose landmarks before the temporal feature extractor and the squat or push-up counter process the frame.</p>
+<div class="flow">Video frame <b>→</b> Pose detection <b>→</b> Quality check <b>→</b> Temporal features <b>→</b> Rep counter</div>
+<h2 id="decision">What does the median hide?</h2>
+<p>The median processing times differ by less than a millisecond. The slowest frames tell a different story. On the first clip, the 95th percentile was 35.50 ms. On the second it was 14.94 ms. At 30 frames per second, each frame has about 33.33 ms available, so some frames in the first recording already exceed that budget before drawing the interface.</p>
+<div class="panel"><h3>Pose detection and quality checks</h3><table><thead><tr><th>Clip</th><th>Frames</th><th>FPS</th><th>p50 ms</th><th>p95 ms</th></tr></thead><tbody><tr><td>1</td><td>625</td><td>59.83</td><td>13.75</td><td>35.50</td></tr><tr><td>2</td><td>284</td><td>75.88</td><td>13.09</td><td>14.94</td></tr></tbody></table><p class="note">Local benchmark reports · 6 November 2026 · Lite model · Windows · Python 3.11.9 · 12 OpenCV threads · 10 warm-up frames per clip</p><a href="timings.csv" download>Download timing summary ↓</a></div>
+<h2>Scope of the measurement</h2><p>Throughput uses the sum of measured detection and quality-check times. Video capture, rep counting and rendering fall outside that interval. These timings cannot establish live webcam speed, counting accuracy or the reliability of the experimental form rules.</p><a href="index.html#spotter">Explore the knee-angle illustration →</a></div></main></body></html>

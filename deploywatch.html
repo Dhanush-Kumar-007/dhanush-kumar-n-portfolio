@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>DeployWatch · Dhanush Kumar N</title>
+<meta name="description" content="Track a release from its first deployment through an incident or rollback.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a href="index.html"><b>Dhanush Kumar N</b></a><nav aria-label="Main"><a  href="index.html#projects">Projects</a><a class="opt" href="index.html#notes">Notes</a><a class="opt" href="index.html#experience">Experience</a><a class="opt" href="index.html#about">About</a><a  href="index.html#contact">Contact</a></nav></header><main id="content" class="band case"><div><a class="t" href="index.html#deploywatch">← All projects</a><span class="tag">TypeScript · Express · MongoDB</span><h1>DeployWatch</h1><p>Track a release from its first deployment through an incident or rollback.</p>
+<div class="flow"><span>React</span><b>→</b><span>Express API</span><b>→</b><span>Deployment service</span><b>→</b><span>MongoDB</span></div>
+<h2 id="decision">When can a release roll back?</h2><p>A deployment can finish successfully and still need a rollback. The service keeps the finish time and the allowed next states as separate concerns. Both successful and failed releases can move to rolled_back. A rolled-back release has no outgoing transition.</p><h2>Keeping the rules in one place</h2><p>The server checks project access and applies a transition map. That lets the interface offer sensible actions while the service enforces the same rules for API clients. The map below follows the service code.</p><div class="panel"><label for="state">Choose a deployment status</label><select id="state"></select><output id="next" for="state"></output></div>
+<script>
+const transitions={pending:['in_progress','success','failed'],in_progress:['success','failed','rolled_back'],success:['rolled_back'],failed:['rolled_back'],rolled_back:[]};
+const select=document.querySelector('select');
+for(const state of Object.keys(transitions)) select.add(new Option(state,state));
+select.onchange=()=>document.querySelector('output').textContent=transitions[select.value].length?'Allowed next states — '+transitions[select.value].join(', '):'Final state. No further transitions.';
+select.onchange()</script>
+<div class="panel"><h3>Inspect the implementation</h3><a href="https://github.com/Dhanush-Kumar-007/DeployWatch/blob/700fe5a2449eec60055e722f18ae41692d3d58a8/server/src/modules/deployments/deployments.service.ts">server/src/modules/deployments/deployments.service.ts ↗</a><a href="https://github.com/Dhanush-Kumar-007/DeployWatch/blob/700fe5a2449eec60055e722f18ae41692d3d58a8/docs/API_CHEATSHEET.md">docs/API_CHEATSHEET.md ↗</a><a class="t" href="https://github.com/Dhanush-Kumar-007/DeployWatch">Open repository ↗</a></div><a href="index.html#projects">Explore more projects →</a></div></main></body></html>

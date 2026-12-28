@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Weather-aware routing · Dhanush Kumar N</title>
+<meta name="description" content="Compare truck routes by matching forecast conditions to estimated arrival times along each route.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a href="index.html"><b>Dhanush Kumar N</b></a><nav aria-label="Main"><a  href="index.html#projects">Projects</a><a class="opt" href="index.html#notes">Notes</a><a class="opt" href="index.html#experience">Experience</a><a class="opt" href="index.html#about">About</a><a  href="index.html#contact">Contact</a></nav></header><main id="content" class="band case"><div><a class="t" href="index.html#routing">← All projects</a><span class="tag">Django · React · Open-Meteo</span><h1>Weather-aware routing</h1><p>Compare truck routes by matching forecast conditions to estimated arrival times along each route.</p>
+<div class="flow"><span>Route geometry</span><b>→</b><span>Timed checkpoints</span><b>→</b><span>Forecast</span><b>→</b><span>Risk rules</span></div>
+<h2 id="decision">Why sample along the route?</h2><p>The forecast at departure can miss weather further down the road. The routing pipeline interpolates checkpoints, estimates arrival times and matches them to hourly forecasts. Its risk engine maps wind, rain and snow to ordered categories.</p><h2>A missing value has consequences</h2><p>The wind function returns the lowest category for a missing reading. That makes unavailable data indistinguishable from a calm reading in that function. A separate unknown state would make gaps visible to the dispatcher. This is a software prototype.</p>
+<div class="panel"><h3>Inspect the implementation</h3><a href="https://github.com/Dhanush-Kumar-007/Weather-Aware-Truck-Routing-Load-Risk-Intelligence/blob/6fb9e5acd20069b288d0d04c5a82f04dfa7ef25a/backend/routing/services/risk_engine.py">backend/routing/services/risk_engine.py ↗</a><a href="https://github.com/Dhanush-Kumar-007/Weather-Aware-Truck-Routing-Load-Risk-Intelligence/blob/6fb9e5acd20069b288d0d04c5a82f04dfa7ef25a/README.md">README.md ↗</a><a class="t" href="https://github.com/Dhanush-Kumar-007/Weather-Aware-Truck-Routing-Load-Risk-Intelligence">Open repository ↗</a></div><a href="index.html#projects">Explore more projects →</a></div></main></body></html>
