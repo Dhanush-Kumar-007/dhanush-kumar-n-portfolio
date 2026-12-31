@@ -1,0 +1,231 @@
+diff --git a/.dockerignore b/.dockerignore
+new file mode 100644
+index 0000000..18382fe
+--- /dev/null
++++ b/.dockerignore
+@@ -0,0 +1,11 @@
++*
++!requirements.txt
++!app.py
++!QueryProcessor.py
++!llm.py
++!vectorstore.py
++!embedder.py
++!templates/
++!templates/**
++!static/
++!static/**
+diff --git a/Dockerfile b/Dockerfile
+new file mode 100644
+index 0000000..8080a9f
+--- /dev/null
++++ b/Dockerfile
+@@ -0,0 +1,9 @@
++FROM python:3.12-slim
++WORKDIR /srv
++COPY requirements.txt .
++RUN pip install --no-cache-dir -r requirements.txt gunicorn
++COPY app.py QueryProcessor.py llm.py vectorstore.py embedder.py ./
++COPY templates templates
++COPY static static
++USER 65534
++CMD ["gunicorn","--bind","0.0.0.0:8000","--timeout","90","app:app"]
+diff --git a/QueryProcessor.py b/QueryProcessor.py
+index c486a74..00d7057 100644
+--- a/QueryProcessor.py
++++ b/QueryProcessor.py
+@@ -1,22 +1,37 @@
+-from embedder import embed_User_query
+-from vectorstore import search_in_pinecone
+-from llm import query_llm_with_context
++import logging
+ import os
++from time import perf_counter
+ 
+-def process_user_query(query: str) -> str:
+-    """Process a user query and return the LLM response.
++UNKNOWN = "I cannot answer from the available policy excerpts."
+ 
+-    This function is used both by the CLI loop and the Flask API.
+-    """
+-    # Embed the user's query to create a vector representation
+-    query_vector = embed_User_query(query)
+-    # Search the vector DB to find top matching chunks related to the user's question
+-    matched_chunks = search_in_pinecone(query_vector)
+-    # Format the context chunks as a single cohesive string
+-    context_str = "\n\n".join(matched_chunks)
+-    # Send the user query and the search results (query + context) to the LLM for generating a response
+-    generated_response = query_llm_with_context(query, context_str)
+-    return generated_response
++def retrieve(query):
++    from embedder import embed_User_query
++    from vectorstore import search_in_pinecone
++    return search_in_pinecone(embed_User_query(query))
++
++def generate(query, context):
++    from llm import query_llm_with_context
++    return query_llm_with_context(query, context)
++
++def process_user_query(query: str, search=retrieve, answer=generate) -> str:
++    start = perf_counter()
++    passages = []
++    status = "error"
++    try:
++        passages = [s.strip() for s in search(query) if s and s.strip()][:4]
++        if not passages:
++            status = "empty"
++            return UNKNOWN
++        context = "\n\n".join(f"[{i}] {s}" for i, s in enumerate(passages, 1))
++        response = answer(query, context)
++        if not response or not response.strip():
++            status = "empty_answer"
++            return UNKNOWN
++        status = "ok"
++        return response
++    finally:
++        logging.getLogger(__name__).info("rag status=%s chunks=%d latency_ms=%.2f",
++            status, len(passages), (perf_counter()-start)*1000)
+ 
+ if __name__ == "__main__":
+     if os.getenv("ENABLE_CLI", "true").lower() == "true":
+diff --git a/app.py b/app.py
+index 46cdc95..629f6a7 100644
+--- a/app.py
++++ b/app.py
+@@ -1,6 +1,9 @@
+ from flask import Flask, render_template, request, jsonify
+ from QueryProcessor import process_user_query
+ 
++import logging
++logging.getLogger("QueryProcessor").setLevel(logging.INFO)
++logging.basicConfig()
+ app = Flask(__name__)
+ 
+ @app.route("/", methods=["GET"])
+@@ -9,11 +12,14 @@ def index():
+ 
+ @app.route("/api/query", methods=["POST"])
+ def query():
+-    data = request.get_json()
+-    query_text = data.get("query", "")
+-    if not query_text:
++    data = request.get_json(silent=True)
++    query_text = data.get("query") if isinstance(data, dict) else None
++    if not isinstance(query_text, str) or not query_text.strip():
+         return jsonify({"error": "No query provided"}), 400
+-    response = process_user_query(query_text)
++    try:
++        response = process_user_query(query_text.strip())
++    except Exception:
++        return jsonify({"error": "Policy service unavailable"}), 503
+     return jsonify({"response": response})
+ 
+ if __name__ == "__main__":
+diff --git a/evaluate.py b/evaluate.py
+new file mode 100644
+index 0000000..14f28f3
+--- /dev/null
++++ b/evaluate.py
+@@ -0,0 +1,56 @@
++"""Synthetic lexical baseline. Replace search and answer to evaluate other pipelines."""
++import re
++from time import perf_counter
++from QueryProcessor import process_user_query, UNKNOWN
++
++docs = [
++    'Annual leave requires manager approval.',
++    'Report sick leave to your supervisor.',
++    'Submit travel expenses within 30 days.',
++    'Remote work requires team approval.',
++    'Return equipment on your last day.',
++    'Report harassment to human resources.',
++    'Health insurance starts after 30 days.',
++    'Payroll runs monthly.',
++    'Travel requires advance approval.',
++    'Training expenses require receipts.',
++]
++cases = [
++    ('Who approves annual leave?', 0), ('How to report sick leave?', 1),
++    ('Travel expenses deadline?', 2), ('Remote work approval?', 3),
++    ('When to return equipment?', 4), ('Where to report harassment?', 5),
++    ('When does insurance start?', 6), ('Payroll schedule?', 7),
++    ('Travel approval?', 8), ('Training expenses?', 9),
++    ('How often am I paid?', 7), ('Office parking?', None), ('Childcare subsidy?', None),
++]
++
++def terms(s):
++    return set(re.findall('[a-z]+', s.lower())) - set('who how to when does where your on the'.split())
++
++def lexical(q):
++    ranked = sorted(docs, key=lambda d: len(terms(q) & terms(d)), reverse=True)
++    return [d for d in ranked if terms(q) & terms(d)][:4]
++
++def evaluate(search=lexical, answer=lambda q, context: context.splitlines()[0]):
++    ranks, abstained, supported, timings = [], 0, 0, []
++    for q, target in cases:
++        found = []
++        def track(query):
++            found.extend(search(query)[:4])
++            return found
++        start = perf_counter()
++        result = process_user_query(q, track, answer)
++        timings.append((perf_counter()-start)*1000)
++        if target is None:
++            abstained += result == UNKNOWN
++            continue
++        expected = docs[target]
++        ranks.append(1/(found.index(expected)+1) if expected in found else 0)
++        supported += any(result == f"[{i}] {expected}" and d == expected
++                         for i,d in enumerate(found, 1))
++    return dict(queries=len(cases), hits=sum(bool(r) for r in ranks), labeled=len(ranks),
++                recall_at_4=sum(bool(r) for r in ranks)/len(ranks), mrr=sum(ranks)/len(ranks),
++                exact_cited_extracts=supported, abstentions=abstained, max_ms=max(timings))
++
++if __name__ == '__main__':
++    print(evaluate())
+diff --git a/llm.py b/llm.py
+index dc24328..70a2a94 100644
+--- a/llm.py
++++ b/llm.py
+@@ -9,7 +9,7 @@ client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+ 
+ def query_llm_with_context(query: str, context: str):
+     system_content = """You are a helpful assistant for answering user queries based on provided context. 
+-    use the context to provide accurate and relevant answers. Do not make assumptions beyond the context provided.
++    use the context to provide accurate and relevant answers. Cite each supporting passage by its bracketed number. Do not make assumptions beyond the context provided.
+     If the context does not contain enough information to answer the query, 
+     let the user know that you cannot provide an answer based on the given context.
+     """
+diff --git a/test_policy.py b/test_policy.py
+new file mode 100644
+index 0000000..558c76d
+--- /dev/null
++++ b/test_policy.py
+@@ -0,0 +1,27 @@
++import pytest
++import app
++from evaluate import evaluate
++from QueryProcessor import process_user_query, UNKNOWN
++
++@pytest.mark.parametrize("value", [" ", 2, None, []])
++def test_bad_input(value):
++    assert app.app.test_client().post('/api/query', json={'query':value}).status_code == 400
++
++def test_empty():
++    assert process_user_query('private', lambda _: [' '], None) == UNKNOWN
++
++def test_error(monkeypatch, caplog):
++    def fail(q):
++        raise RuntimeError(q)
++    monkeypatch.setattr(app, 'process_user_query', lambda q: process_user_query(q, fail))
++    res = app.app.test_client().post('/api/query', json={'query':'private'})
++    assert res.status_code == 503 and 'private' not in res.text + caplog.text
++    assert 'status=error' in caplog.text
++
++def test_context():
++    assert process_user_query('q', lambda _: list('abcde'), lambda q,c:c).split() == '[1] a [2] b [3] c [4] d'.split()
++
++def test_metrics():
++    assert evaluate(lambda q: [])['hits'] == 0
++    assert evaluate(answer=lambda q,c:'[9] invented')['exact_cited_extracts'] == 0
++    assert evaluate()['abstentions'] == 2

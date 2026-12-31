@@ -1,0 +1,100 @@
+diff --git a/server/src/rollup.ts b/server/src/rollup.ts
+new file mode 100644
+index 0000000..2313ac2
+--- /dev/null
++++ b/server/src/rollup.ts
+@@ -0,0 +1,34 @@
++import mongoose from 'mongoose';
++import { DeploymentModel } from './modules/deployments/deployment.model';
++
++type Batch = { Records: Array<{messageId: string; body: string}> };
++
++export async function handler(event: Batch) {
++  if (mongoose.connection.readyState !== 1) {
++    if (!process.env.MONGODB_URI) throw new Error('Missing MONGODB_URI');
++    await mongoose.connect(process.env.MONGODB_URI, { maxPoolSize: 3 });
++  }
++  const batchItemFailures: {itemIdentifier: string}[] = [];
++  for (const record of event.Records) {
++    try {
++      const {projectId, day} = JSON.parse(record.body);
++      const start = new Date(day);
++      if (typeof projectId !== 'string' || !/^[a-f0-9]{24}$/.test(projectId) ||
++          typeof day !== 'string' || start.toISOString() !== day + 'T00:00:00.000Z') {
++        throw new Error('Invalid project or UTC day');
++      }
++      const counts = await DeploymentModel.aggregate([
++        {$match: {projectId: new mongoose.Types.ObjectId(projectId),
++          startedAt: {$gte: start, $lt: new Date(start.getTime() + 86400000)}}},
++        {$group: {_id: '$status', count: {$sum: 1}}},
++        {$sort: {_id: 1}},
++      ]);
++      // Replace the snapshot so retries never increment totals twice.
++      await mongoose.connection.collection<{_id:string; counts:unknown[]}>('deployment_daily')
++        .updateOne({_id: projectId + ':' + day}, {$set: {counts}}, {upsert: true});
++    } catch {
++      batchItemFailures.push({itemIdentifier: record.messageId});
++    }
++  }
++  return {batchItemFailures};
++}
+diff --git a/server/tests/load.test.ts b/server/tests/load.test.ts
+new file mode 100644
+index 0000000..ef09f30
+--- /dev/null
++++ b/server/tests/load.test.ts
+@@ -0,0 +1,54 @@
++import request from 'supertest';
++import { createApp } from '../src/app';
++import { DeploymentModel } from '../src/modules/deployments/deployment.model';
++import { IncidentModel } from '../src/modules/incidents/incident.model';
++import { createProject, createUser } from './setup/factories';
++import { useTestDb } from './setup/mongo-memory';
++import { authorization, login } from './setup/testHelpers';
++import mongoose from 'mongoose';
++import { handler } from '../src/rollup';
++useTestDb();
++const app = createApp();
++async function seed() {
++  const email = 'load@example.com';
++  const user = await createUser({role:'developer', email, password:'Passw0rdOK', name:'Load Test'});
++  const project = await createProject({ownerId:user.id, key:'LOAD'});
++  const startedAt = new Date(Date.now() - 86400000);
++  await DeploymentModel.insertMany(Array.from({length:100}, (_,i) => ({
++    projectId:project.id, triggeredById:user.id, environment:'production',
++    version:String(i), status:'success', startedAt,
++  })));
++  return {projectId:project.id, day:startedAt.toISOString().slice(0,10), email};
++}
++it('replays a daily SQS job without double counting and isolates invalid records', async () => {
++  const job = {messageId:'valid', body:JSON.stringify(await seed())};
++  const bad = {messageId:'invalid', body:'{}'};
++  expect(await handler({Records:[job,bad,job]})).toEqual({batchItemFailures:[{itemIdentifier:'invalid'}]});
++  const rows = await mongoose.connection.collection('deployment_daily').find().toArray();
++  expect(rows).toHaveLength(1);
++  expect(rows[0]?.counts).toEqual([{_id:'success',count:100}]);
++});
++it('serves authenticated analytics under concurrent load', async () => {
++  const {email} = await seed();
++  const {accessToken} = await login(app,email,'Passw0rdOK');
++  const server = app.listen(0,'127.0.0.1');
++  const times:number[] = [];
++  async function hit() {
++    const start = performance.now();
++    const response = await request(server).get('/api/v1/analytics/overview?days=30')
++      .set(authorization(accessToken)).expect(200);
++    expect(response.body.data.deploymentFrequency).toHaveLength(30);
++    times.push(performance.now()-start);
++  }
++  try {
++    await hit();
++    times.length = 0;
++    await Promise.all(Array.from({length:10}, async () => {
++      for (let i=0;i<20;i++) await hit();
++    }));
++    expect(times).toHaveLength(200);
++    process.stdout.write('analytics p95 ms: '+times.sort((a,b)=>a-b)[189]+'\n');
++  } finally {
++    server.close();
++  }
++});
